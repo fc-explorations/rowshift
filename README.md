@@ -1,14 +1,66 @@
 # Rowshift
 
-A shape-shifting falling-block puzzle.
+**A falling-block puzzle where the shape is yours to change.**
 
-- Pieces are carved from a 4×4 grid. Select and slide the rows while keeping the piece edge-connected, within four columns and collision-free.
-- Rotate or move the entire piece separately.
-- Select Match 2, 3 or 4 during the fall (10, 35 or 100 points per cleared block). The selected length is locked at landing and throughout the cascade; unchanged prior runs do not clear retroactively. Match 4 also permits solid 2×2 squares. Overlapping matches clear each cell only once. Individual cells fall after clears, enabling cascades.
-- A 10×26 board and a 2.2-second initial fall interval give you time to plan.
+[**▶ Play Rowshift in your browser**](https://fc-explorations.github.io/rowshift/)
 
-Play in a browser by opening `index.html`. No dependencies or network services are required.
+---
 
-Keyboard: **1–4** select a row; **Z/X/C** select Match 2/3/4; **A/D** shift it; **←/→** move; **↑** rotate; **↓** soft drop; **Space** hard drop; **P** pause.
+Most falling-block puzzles ask you to find a place for a fixed shape. In Rowshift, you can reshape each piece on its way down. Slide individual rows, rotate the entire piece, and decide how ambitious your next color match should be.
 
-Run `node test.cjs` for deterministic rules tests.
+## How to play
+
+1. **Move and rotate** the falling piece to position it on the board.
+2. **Select a row** of the piece, then slide it left or right. The glowing white outline shows which row you are editing.
+3. **Keep the piece connected.** Its cells must remain edge-connected, fit within a 4 × 4 bounding box, and avoid other blocks.
+4. **Choose a match length** before the piece lands. Compatible same-color patterns disappear when a new match is formed.
+5. **Create cascades.** After a clear, individual blocks fall into the gaps. This can create new matches and multiply your score.
+
+Keep the top of the board clear. The game ends when a new piece can no longer enter.
+
+## Risk and reward
+
+Change the match length at any time while a piece is falling. Smaller targets make space easier to clear; larger targets reward careful planning.
+
+| Target | Matching patterns | Points per cleared block |
+| :--- | :--- | ---: |
+| **2** | Horizontal or vertical runs of 2+ | 10 |
+| **3** | Horizontal or vertical runs of 3+ | 35 |
+| **4** | Horizontal or vertical runs of 4+, or a solid 2 × 2 square | 100 |
+
+The choice is locked at landing and remains in effect for its cascades. Previously formed patterns do not clear retroactively simply because the match length changes. Overlapping matches count each cleared block only once; successive cascades multiply the reward.
+
+## Controls
+
+Use the on-screen controls on desktop or mobile, or play with the keyboard:
+
+| Action | Keyboard |
+| :--- | :--- |
+| Move the whole piece | ← / → |
+| Rotate clockwise | ↑ |
+| Select a row | 1–4 |
+| Slide selected row | A / D |
+| Choose Match 2 / 3 / 4 | Z / X / C |
+| Soft drop | ↓ |
+| Hard drop | Space |
+| Pause or resume | P / Esc |
+
+The board is **10 columns × 26 rows**. Pieces begin falling at one row every 2.2 seconds; the pace increases gradually as blocks are cleared. Your best score is saved on the device.
+
+## Run locally
+
+Rowshift is a self-contained HTML, CSS and JavaScript game. There are no dependencies, accounts or server-side services.
+
+Open [`index.html`](index.html) in a browser, or serve the repository with any static web server.
+
+The deterministic game-rule tests use Node.js:
+
+```sh
+node test.cjs
+```
+
+They check 10,000 generated pieces, connectivity, shifting, rotation, match patterns, overlap handling, gravity and scoring.
+
+---
+
+[**Play Rowshift →**](https://fc-explorations.github.io/rowshift/)
