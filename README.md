@@ -24,9 +24,9 @@ Change the match length at any time while a piece is falling. Smaller targets ma
 
 | Target | Matching patterns | Points per cleared block |
 | :--- | :--- | ---: |
-| **2** | Horizontal or vertical runs of 2+ | 10 |
 | **3** | Horizontal or vertical runs of 3+ | 35 |
 | **4** | Horizontal or vertical runs of 4+, or a solid 2 × 2 square | 100 |
+| **5** | Horizontal or vertical runs of 5+ | 300 |
 
 The choice is locked at landing and remains in effect for its cascades. Previously formed patterns do not clear retroactively simply because the match length changes. Overlapping matches count each cleared block only once; successive cascades multiply the reward.
 
@@ -40,7 +40,7 @@ Use the on-screen controls on desktop or mobile, or play with the keyboard:
 | Rotate clockwise | ↑ |
 | Select a row | 1–4 |
 | Slide selected row | A / D |
-| Choose Match 2 / 3 / 4 | Z / X / C |
+| Choose Match 3 / 4 / 5 | Z / X / C |
 | Soft drop | ↓ |
 | Hard drop | Space |
 | Pause or resume | P / Esc |

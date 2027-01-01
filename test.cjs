@@ -46,6 +46,11 @@ before=snapshot(b);b[H-1][2]=1;assert.equal(findMatches(b,2,before).length,3);
 // Fresh vertical run and newly formed square after a change.
 b=empty();b[H-1][0]=b[H-2][0]=2;before=snapshot(b);b[H-3][0]=2;assert.equal(findMatches(b,3,before).length,3);
 b=empty();b[0][0]=b[0][1]=b[1][0]=1;before=snapshot(b);b[1][1]=1;assert.equal(findMatches(b,4,before).length,4);
-assert.equal(matchReward(2,2),20);assert.equal(matchReward(3,3),105);assert.equal(matchReward(4,4),400);assert.equal(matchReward(4,4,2),800);
+assert.equal(matchReward(3,3),105);assert.equal(matchReward(4,4),400);assert.equal(matchReward(4,4,2),800);assert.equal(matchReward(5,5),1500);
+// Five requires a line, never a 2×2 square.
+b=empty();for(let x=0;x<5;x++)b[0][x]=1;assert.equal(findMatches(b,5).length,5);
+b[0][4]=0;assert.equal(findMatches(b,5).length,0);
+b=empty();for(let y=0;y<5;y++)b[y][0]=2;assert.equal(findMatches(b,5).length,5);
+b=empty();b[0][0]=b[0][1]=b[1][0]=b[1][1]=1;assert.equal(findMatches(b,4).length,4);assert.equal(findMatches(b,5).length,0);
 console.log('10,000 random pieces plus horizontal, vertical, square, overlap and cascade tests passed.');
 `,vm.createContext({assert,console}));
