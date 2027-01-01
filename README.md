@@ -47,11 +47,11 @@ Use the on-screen controls on desktop or mobile, or play with the keyboard:
 | Hard drop | Space |
 | Pause or resume | P / Esc |
 
-The board is **10 columns × 26 rows**. Pieces begin falling at one row every 2.2 seconds; the pace increases gradually as blocks are cleared. Your best score is saved on the device.
+The board is **10 columns × 26 rows**. Pieces begin falling at one row every 2.2 seconds; the pace increases gradually as blocks are cleared. Your best score is saved on the device. Open **Scores** to see the Hall of Fame, with the ten best completed games overall or for each number of colors, including their dates. The leaderboard is local to the browser.
 
 ## Appearance
 
-Open **Setup** to switch between dark and light modes or choose Classic, Jewel, Pastel or Earth piece colors. Setup also lets you choose 3, 4, 5 or 6 block colors (4 by default). Fewer colors make matches easier; more colors increase the challenge. The color count takes effect when a new game starts. Appearance, palette and color-count preferences are saved on your device; cosmetic changes do not reset the game.
+Open **Setup** to switch between dark and light modes or choose eight piece palettes: Classic, Jewel, Pastel, Earth, Neon, Acid, Vaporwave and Sunset. Setup also lets you choose 3, 4, 5 or 6 block colors (4 by default). Fewer colors make matches easier; more colors increase the challenge. The color count takes effect when a new game starts. Appearance, palette and color-count preferences are saved on your device; cosmetic changes do not reset the game.
 
 ## Run locally
 

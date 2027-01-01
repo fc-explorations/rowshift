@@ -71,5 +71,15 @@ let hits=findMatches(b,4);assert.equal(hits.length,20);assert.equal(jackpotRows(
 assert.equal(matchReward(20,4,1,2),12000);
 b=empty();b[H-1].fill(1);b[H-1][9]=2;assert.equal(jackpotRows(b,findMatches(b,3)),0);
 b=empty();b[H-1].fill(1);b[H-1][9]=0;assert.equal(jackpotRows(b,findMatches(b,3)),0);
-console.log('10,000 random pieces plus horizontal, vertical, square, overlap, cascade and jackpot tests passed.');
+// Retain the top ten per difficulty and rank the combined Hall of Fame.
+const games=Array.from({length:40},(_,i)=>({score:(i+1)*100,colors:3+i%4,date:'2027-01-01T12:00:00Z'}));
+games.push({score:8000,colors:6,date:'2027-01-01T12:00:00Z'},{score:9999,colors:null,date:null},{score:99999,colors:8,date:null});
+const kept=keepScores(games);
+assert.equal(rankScores(kept).length,10);
+assert.equal(rankScores(kept)[0].score,9999);
+assert.equal(rankScores(kept,6).length,10);
+assert.equal(rankScores(kept,6)[0].score,8000);
+assert.equal(rankScores(kept,3)[0].colors,3);
+assert.equal(rankScores([],3).length,0);
+console.log('10,000 random pieces plus horizontal, vertical, square, overlap, cascade, jackpot and ranking tests passed.');
 `,vm.createContext({assert,console}));
