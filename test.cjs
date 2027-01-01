@@ -23,5 +23,17 @@ let p={x:3,y:2,cells:[{x:0,y:0,c:1},{x:1,y:0,c:1},{x:0,y:1,c:2}]};assert(shiftRo
 b=empty();b[3][4]=3;assert.equal(shiftRow(b,p,1,1),null);
 b=empty();b[H-1]=[1,1,1,1,0,0,0,0,0,0];b[H-2][0]=2;b[H-3][1]=2;b[H-4][2]=2;b[H-5][3]=2;
 for(const {x,y} of findMatches(b))b[y][x]=0;while(gravityStep(b)){}assert.equal(findMatches(b).length,4);
-console.log('10,000 deterministic random pieces and rule tests passed.');
+// Vertical runs: four and longer, including the last column.
+b=empty();for(let y=H-5;y<H;y++)b[y][W-1]=3;assert.equal(findMatches(b).length,5);
+// Squares at the bottom-right edge and overlapping 2×2 squares.
+b=empty();for(let y=H-2;y<H;y++)for(let x=W-2;x<W;x++)b[y][x]=4;assert.equal(findMatches(b).length,4);
+b=empty();for(let y=0;y<2;y++)for(let x=0;x<3;x++)b[y][x]=2;assert.equal(findMatches(b).length,6);
+// A cross has a single shared cell: it must score seven, not eight.
+b=empty();for(let k=0;k<4;k++){b[2][k]=1;b[k][2]=1;}assert.equal(findMatches(b).length,7);
+// 4×4 solid area overlaps every type; only sixteen distinct cells.
+b=empty();for(let y=0;y<4;y++)for(let x=0;x<4;x++)b[y][x]=2;assert.equal(findMatches(b).length,16);
+// Diagonal and mixed-color squares cannot clear.
+b=empty();for(let k=0;k<4;k++)b[k][k]=1;assert.equal(findMatches(b).length,0);
+b=empty();b[0][0]=b[0][1]=b[1][0]=1;b[1][1]=2;assert.equal(findMatches(b).length,0);
+console.log('10,000 random pieces plus horizontal, vertical, square, overlap and cascade tests passed.');
 `,vm.createContext({assert,console}));
