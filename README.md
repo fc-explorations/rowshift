@@ -28,6 +28,8 @@ Change the match length at any time while a piece is falling. Smaller targets ma
 | **4** | Horizontal or vertical runs of 4+, or a solid 2 × 2 square | 100 |
 | **5** | Horizontal or vertical runs of 5+ | 300 |
 
+**Jackpot:** A full row of ten blocks of the same color clears under any match target and earns 5,000 bonus points on top of the normal reward. Each full row earns its own bonus, and cascades multiply the total reward.
+
 The choice is locked at landing and remains in effect for its cascades. Previously formed patterns do not clear retroactively simply because the match length changes. Overlapping matches count each cleared block only once; successive cascades multiply the reward.
 
 ## Controls

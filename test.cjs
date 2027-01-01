@@ -52,5 +52,18 @@ b=empty();for(let x=0;x<5;x++)b[0][x]=1;assert.equal(findMatches(b,5).length,5);
 b[0][4]=0;assert.equal(findMatches(b,5).length,0);
 b=empty();for(let y=0;y<5;y++)b[y][0]=2;assert.equal(findMatches(b,5).length,5);
 b=empty();b[0][0]=b[0][1]=b[1][0]=b[1][1]=1;assert.equal(findMatches(b,4).length,4);assert.equal(findMatches(b,5).length,0);
-console.log('10,000 random pieces plus horizontal, vertical, square, overlap and cascade tests passed.');
+// Jackpot: exactly one full monochrome row, at every selected payoff.
+for(const mode of [3,4,5]){
+ b=empty(); b[H-1].fill(2); let hits=findMatches(b,mode);
+ assert.equal(hits.length,10); assert.equal(jackpotRows(b,hits),1);
+ assert.equal(matchReward(hits.length,mode,1,1),10*POINTS[mode]+5000);
+ assert.equal(matchReward(hits.length,mode,2,1),2*(10*POINTS[mode]+5000));
+ before=snapshot(b); b[H-2][0]=3; assert.equal(jackpotRows(b,findMatches(b,mode,before)),0);
+}
+b=empty();b[H-1].fill(1);b[H-2].fill(1);
+let hits=findMatches(b,4);assert.equal(hits.length,20);assert.equal(jackpotRows(b,hits),2);
+assert.equal(matchReward(20,4,1,2),12000);
+b=empty();b[H-1].fill(1);b[H-1][9]=2;assert.equal(jackpotRows(b,findMatches(b,3)),0);
+b=empty();b[H-1].fill(1);b[H-1][9]=0;assert.equal(jackpotRows(b,findMatches(b,3)),0);
+console.log('10,000 random pieces plus horizontal, vertical, square, overlap, cascade and jackpot tests passed.');
 `,vm.createContext({assert,console}));
