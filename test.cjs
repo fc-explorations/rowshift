@@ -35,5 +35,17 @@ b=empty();for(let y=0;y<4;y++)for(let x=0;x<4;x++)b[y][x]=2;assert.equal(findMat
 // Diagonal and mixed-color squares cannot clear.
 b=empty();for(let k=0;k<4;k++)b[k][k]=1;assert.equal(findMatches(b).length,0);
 b=empty();b[0][0]=b[0][1]=b[1][0]=1;b[1][1]=2;assert.equal(findMatches(b).length,0);
+// Mode thresholds and a square is not a Match-3 pattern.
+b=empty();b[2][0]=b[2][1]=1;assert.equal(findMatches(b,2).length,2);assert.equal(findMatches(b,3).length,0);
+b[2][2]=1;assert.equal(findMatches(b,3).length,3);assert.equal(findMatches(b,4).length,0);
+b=empty();b[0][0]=b[0][1]=b[1][0]=b[1][1]=1;assert.equal(findMatches(b,3).length,0);assert.equal(findMatches(b,4).length,4);
+// Prior matches cannot clear solely by switching thresholds.
+b=empty();b[H-1][0]=b[H-1][1]=1;let before=snapshot(b);b[H-1][5]=3;
+assert.equal(findMatches(b,2,before).length,0);
+before=snapshot(b);b[H-1][2]=1;assert.equal(findMatches(b,2,before).length,3);
+// Fresh vertical run and newly formed square after a change.
+b=empty();b[H-1][0]=b[H-2][0]=2;before=snapshot(b);b[H-3][0]=2;assert.equal(findMatches(b,3,before).length,3);
+b=empty();b[0][0]=b[0][1]=b[1][0]=1;before=snapshot(b);b[1][1]=1;assert.equal(findMatches(b,4,before).length,4);
+assert.equal(matchReward(2,2),20);assert.equal(matchReward(3,3),105);assert.equal(matchReward(4,4),400);assert.equal(matchReward(4,4,2),800);
 console.log('10,000 random pieces plus horizontal, vertical, square, overlap and cascade tests passed.');
 `,vm.createContext({assert,console}));
