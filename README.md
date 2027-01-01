@@ -38,14 +38,18 @@ Use the on-screen controls on desktop or mobile, or play with the keyboard:
 | :--- | :--- |
 | Move the whole piece | ← / → |
 | Rotate clockwise | ↑ |
-| Select a row | 1–4 |
+| Select previous / next row | W / S |
 | Slide selected row | A / D |
-| Choose Match 3 / 4 / 5 | Z / X / C |
+| Choose Match 3 / 4 / 5 | 3 / 4 / 5 |
 | Soft drop | ↓ |
 | Hard drop | Space |
 | Pause or resume | P / Esc |
 
 The board is **10 columns × 26 rows**. Pieces begin falling at one row every 2.2 seconds; the pace increases gradually as blocks are cleared. Your best score is saved on the device.
+
+## Appearance
+
+Open **Setup** to switch between dark and light modes or choose Classic, Jewel, Pastel or Earth piece colors. Both preferences are saved on your device and can be changed without resetting the game.
 
 ## Run locally
 
