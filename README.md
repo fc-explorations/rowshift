@@ -51,7 +51,7 @@ The board is **10 columns × 26 rows**. Pieces begin falling at one row every 2.
 
 ## Appearance
 
-Open **Setup** to switch between dark and light modes or choose Classic, Jewel, Pastel or Earth piece colors. Both preferences are saved on your device and can be changed without resetting the game.
+Open **Setup** to switch between dark and light modes or choose Classic, Jewel, Pastel or Earth piece colors. Setup also lets you choose 3, 4, 5 or 6 block colors (4 by default). Fewer colors make matches easier; more colors increase the challenge. The color count takes effect when a new game starts. Appearance, palette and color-count preferences are saved on your device; cosmetic changes do not reset the game.
 
 ## Run locally
 

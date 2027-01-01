@@ -16,6 +16,12 @@ for(let i=0;i<10000;i++){
  let r=q;for(let j=0;j<4;j++){r=rotate(b,r);assert(r);assert(connected(r.cells));assert(valid(b,r));}
  assert.equal(JSON.stringify(r.cells.map(p=>[p.x,p.y,p.c]).sort()),JSON.stringify(q.cells.map(p=>[p.x,p.y,p.c]).sort()));
 }
+// Each difficulty generates only its selected number of distinct color IDs.
+for(const count of [3,4,5,6]){
+ const seen=new Set();
+ for(let i=0;i<1500;i++)for(const c of randomPiece(rng,count)){assert(c.c>=1&&c.c<=count);seen.add(c.c);}
+ assert.equal(seen.size,count);
+}
 let b=empty();b[H-1]=[1,1,1,1,0,2,2,2,2,2];assert.equal(findMatches(b).length,9);
 b=empty();b[10][1]=1;b[13][1]=2;while(gravityStep(b)){}assert.equal(b[H-2][1],1);assert.equal(b[H-1][1],2);
 assert.equal(ghostY(empty(),{x:0,y:0,cells:[{x:0,y:0,c:1}]}),H-1);
